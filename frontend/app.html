@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>SecureID Shield</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div id="app" hidden>
+        <nav id="nav" aria-label="Main"></nav>
+        <main id="v"></main>
+    </div>
+    <div id="sc" hidden onclick="closeP()"></div>
+    <aside id="pn" hidden aria-label="Threat details"></aside>
+    <div id="au"></div>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="dg"></dialog>
+
+    <!--
+      Firebase JS SDK v9 compat builds (CDN).
+      Must be loaded BEFORE Firebase.js and app.js.
+      The "compat" builds expose window.firebase.* globals which work fine
+      inside the Chrome Extension sandbox page (no ES-module support needed).
+    -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <!-- Firebase config + helpers (project id-shield-4f158) -->
+    <script src="js/Firebase.js"></script>
+
+    <!-- Main application logic -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

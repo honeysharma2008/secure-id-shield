@@ -1,0 +1,23 @@
+# Firebase credentials
+**/secrets/
+**/firebase-service-account.json
+**/*service-account*.json
+**/*firebase-adminsdk*.json
+**/serviceAccountKey.json
+*.pem
+*.key
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# IDE
+.vscode/

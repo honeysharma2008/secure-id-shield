@@ -1,0 +1,21 @@
+@"
+# Firebase private credentials
+backend/secrets/
+**/firebase-service-account.json
+**/*firebase-adminsdk*.json
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# IDE
+.vscode/
+"@ | Set-Content .gitignore
