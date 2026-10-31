@@ -15,13 +15,13 @@
  */
 
 const firebaseConfig = {
-  apiKey:            "AIzaSyExample-ReplaceWithRealKeyFromFirebaseConsole",
-  authDomain:        "id-shield-4f158.firebaseapp.com",
-  projectId:         "id-shield-4f158",
-  storageBucket:     "id-shield-4f158.firebasestorage.app",
+  apiKey:            "026d296fddc78396c01d7f591ee31a0560948df0" ,
+  authDomain:        "id-shield-9e747.firebaseapp.com",
+  projectId:         "id-shield-9e747",
+  storageBucket:     "id-shield-9e747.firebasestorage.app",
   messagingSenderId: "106960990194",
   appId:             "1:106960990194:web:ReplaceWithRealAppId",
-  databaseURL:       "https://id-shield-4f158-default-rtdb.firebaseio.com"
+  databaseURL:       "https://console.firebase.google.com/project/id-shield-9e749/database/id-shield-9e749-default-rtdb/data/~2F?fb_utm_campaign=Cloud-SS-DR-Firebase-FY26-global-gsem-1713590&fb_utm_content=text-ad&fb_utm_medium=cpc&fb_utm_source=google&fb_utm_term=KW_firebase&fb_gclid=CjwKCAjwgJHXBhBGEiwAHohJq6l3kR9dQj3L1ZzSm-KvATiJUazETZerAL_a8bwnMmTc5-HBmnbBSBoCRNAQAvD_BwE"
 };
 
 let firebaseAuthClient;
