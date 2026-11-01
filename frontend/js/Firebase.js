@@ -1,7 +1,8 @@
 /**
  * Firebase client-side configuration for SecureID Shield.
  *
- * Project: id-shield-4f158
+ * Replace the complete configuration below with the Web app config from
+ * Firebase Console. Keep all values in one Firebase project.
  *
  * NOTE: This file is loaded as a plain <script> inside the Chrome Extension
  * sandboxed page (app.html).  ES-module imports (import/from) are NOT
@@ -9,19 +10,21 @@
  * expose globals (firebase, firebase.auth, firebase.firestore, etc.).
  * The CDN <script> tags are declared in app.html BEFORE this file.
  *
- * Collections used (mirror the backend MockFirestoreClient defaults):
+ * Collections used by the backend:
  *   users · login_events · behaviour_logs · threats · alerts
  *   audit_logs · security_settings
  */
 
 const firebaseConfig = {
-  apiKey:            "026d296fddc78396c01d7f591ee31a0560948df0" ,
-  authDomain:        "id-shield-9e747.firebaseapp.com",
-  projectId:         "id-shield-9e747",
-  storageBucket:     "id-shield-9e747.firebasestorage.app",
-  messagingSenderId: "106960990194",
-  appId:             "1:106960990194:web:ReplaceWithRealAppId",
-  databaseURL:       "https://console.firebase.google.com/project/id-shield-9e749/database/id-shield-9e749-default-rtdb/data/~2F?fb_utm_campaign=Cloud-SS-DR-Firebase-FY26-global-gsem-1713590&fb_utm_content=text-ad&fb_utm_medium=cpc&fb_utm_source=google&fb_utm_term=KW_firebase&fb_gclid=CjwKCAjwgJHXBhBGEiwAHohJq6l3kR9dQj3L1ZzSm-KvATiJUazETZerAL_a8bwnMmTc5-HBmnbBSBoCRNAQAvD_BwE"
+  apiKey:            "AIzaSyCYrTLhRH7pFlKQ6j5khywrjt9bbFJ-hUI",
+  authDomain:        "id-shield-4f158.firebaseapp.com",
+  databaseURL: "https://id-shield-4f158-default-rtdb.firebaseio.com",
+  projectId:         "id-shield-4f158",
+  storageBucket:     "id-shield-4f158.firebasestorage.app",
+  messagingSenderId: "448191773393",
+  appId:             "1:448191773393:web:fffb70f770de46740663f0",
+  measurementId: "G-8YY1FD1R68"
+
 };
 
 let firebaseAuthClient;
@@ -32,9 +35,8 @@ try {
   if (!window.firebase) {
     throw new Error("Firebase SDK failed to load. Check the extension's sandbox content security policy and network access.");
   }
-  if (/example|replacewith|your[-_ ]?firebase/i.test(firebaseConfig.apiKey) ||
-      /replacewith|your[-_ ]?firebase/i.test(firebaseConfig.appId)) {
-    throw new Error("Firebase is not configured. Replace the placeholder apiKey and appId in frontend/js/Firebase.js with values from Firebase Console.");
+  if (Object.values(firebaseConfig).some(value => /PASTE_|your-project-id/i.test(value))) {
+    throw new Error("Firebase is not configured. Copy the complete Web app config from Firebase Console into frontend/js/Firebase.js.");
   }
 
   const firebaseApp = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
@@ -94,6 +96,26 @@ async function getFirebaseUserProfile(uid) {
   requireFirebase();
   const snapshot = await db.collection("users").doc(uid).get();
   return snapshot.exists ? snapshot.data() : null;
+}
+
+async function getFirebaseCollection(name, filter = null) {
+  requireFirebase();
+  const allowedCollections = new Set([
+    "users", "alerts", "threats", "login_events",
+    "behaviour_logs", "audit_logs", "security_settings"
+  ]);
+  if (!allowedCollections.has(name)) {
+    throw new Error(`Unsupported Firestore collection: ${name}`);
+  }
+  let query = db.collection(name);
+  if (filter) {
+    if (filter.field !== "user_id" || typeof filter.value !== "string" || !filter.value) {
+      throw new Error("Invalid Firestore collection filter.");
+    }
+    query = query.where(filter.field, "==", filter.value);
+  }
+  const snapshot = await query.get();
+  return snapshot.docs.map(document => ({ ...document.data(), id: document.id }));
 }
 
 function signOutUser() {

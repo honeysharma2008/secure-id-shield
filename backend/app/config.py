@@ -20,9 +20,9 @@ class Settings(pydantic_settings.BaseSettings):
     )
 
     # Firebase Settings
-    FIREBASE_PROJECT_ID: str = pydantic.Field(default="sentinel-x-demo", description="Firebase project ID")
+    FIREBASE_PROJECT_ID: str = pydantic.Field(default="", description="Firebase project ID")
     FIREBASE_CREDENTIALS_PATH: str = pydantic.Field(
-        default="serviceAccountKey.json",
+        default="secrets/firebase-service-account.json",
         description="Path to service account JSON file",
     )
     FIREBASE_USE_EMULATOR: bool = pydantic.Field(default=False, description="Use Firebase local emulator")
@@ -31,7 +31,7 @@ class Settings(pydantic_settings.BaseSettings):
 
     # Cryptography
     SENTINEL_MASTER_KEY: str = pydantic.Field(
-        default="k8qY3mR1wH2bV9tL7oP5xJ0nU4zF6gC8eD1sA3vK5yI=",
+        default="",
         description="Base64-encoded 32-byte master encryption key",
     )
 

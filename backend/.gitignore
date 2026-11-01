@@ -1,6 +1,5 @@
-@"
 # Firebase private credentials
-backend/secrets/
+secrets/
 **/firebase-service-account.json
 **/*firebase-adminsdk*.json
 
@@ -18,4 +17,3 @@ venv/
 
 # IDE
 .vscode/
-"@ | Set-Content .gitignore
