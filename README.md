@@ -1,6 +1,6 @@
-# SENTINEL X — Cyber Identity, Threat Detection & Cryptographic Security System
+# Secure Id Shield — Cyber Identity, Threat Detection & Cryptographic Security System
 
-SENTINEL X is an enterprise-grade cyber defense and identity security platform designed for modern zero-trust architectures. It integrates Firebase Authentication, Cloud Firestore telemetry, multi-vector threat detection, and authenticated cryptographic operations.
+Secure id shield  is an enterprise-grade cyber defense and identity security platform designed for modern zero-trust architectures. It integrates Firebase Authentication, Cloud Firestore telemetry, multi-vector threat detection, and authenticated cryptographic operations.
 
 ---
 
@@ -64,7 +64,7 @@ SENTINEL X is an enterprise-grade cyber defense and identity security platform d
 
 ```bash
 # 1. Navigate to backend directory
-cd sentinel-x-backend
+cd secureidshiled-x-backend
 
 # 2. Activate virtual environment
 # Linux/macOS:
